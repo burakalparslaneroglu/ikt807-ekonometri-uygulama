@@ -23,9 +23,9 @@ from topics.sim_ui import render_experiments
 TOPIC_KEY = "konu02"
 
 
-def _render_gauss_markov() -> None:
+def _render_gauss_markov_assumptions() -> None:
     """Classical conditional BLUE theorem; notes §2.5, Hansen §4.8."""
-    with st.expander("Gauss–Markov varsayımları ve BLUE · Notlar §2.5", expanded=False):
+    with st.expander("Gauss–Markov varsayımları · Notlar §2.5", expanded=False):
         st.markdown(cleandoc(r"""
             **Klasik başlangıç noktası.** Model
             $\boldsymbol Y=\boldsymbol X\beta+\boldsymbol e$;
@@ -42,6 +42,28 @@ def _render_gauss_markov() -> None:
 
             Dersin i.i.d. örneklemesinde doğrusal CEF ve homoskedastisite bu çerçeveyi sağlar.
             **Normallik gerekmez.**
+
+        """))
+
+
+def _render_gauss_markov_theorem() -> None:
+    """Conclude §2.5 with the three BLUE properties."""
+    with st.expander("Gauss–Markov teoremi · OLS neden BLUE?", expanded=False):
+        st.markdown(cleandoc(r"""
+            Başlangıçtaki Gauss–Markov koşullarına dönelim. Bu sonuç sonlu örneklemde,
+            tasarım veriliyken geçerlidir; önceki limit dağılımı sonucundan ayrıdır.
+
+            **L — Linear (doğrusal).** OLS, tasarım veriliyken sonuç vektörünün doğrusal
+            fonksiyonudur. Aşağıdaki matris yalnız tasarıma bağlıdır ve $k\times n$ boyutundadır.
+        """))
+        st.latex(r"\widehat\beta=\boldsymbol B\boldsymbol Y,\qquad"
+                 r"\boldsymbol B=(\boldsymbol X'\boldsymbol X)^{-1}\boldsymbol X'.")
+        st.markdown("**U — Unbiased (sapmasız).** Sıfır koşullu ortalama altında:")
+        st.latex(r"\mathbb E[\widehat\beta\mid\boldsymbol X]=\beta.")
+        st.markdown(cleandoc(r"""
+            **B — Best (en küçük varyans).** OLS, doğrusal ve koşullu sapmasız tahmin
+            ediciler arasında her katsayının ve her sabit doğrusal katsayı bileşiminin
+            en küçük koşullu varyansına sahiptir.
 
             **Gauss–Markov teoremi (BLUE).** Tasarım veriliyken sonuç vektörüne göre
             doğrusal ve bütün katsayı değerleri için koşullu sapmasız tahmin ediciler
@@ -159,8 +181,9 @@ def _render_ols_properties() -> None:
 
 def render() -> None:
     render_topic_header(TOPIC_KEY)
-    _render_gauss_markov()
+    _render_gauss_markov_assumptions()
     _render_ols_properties()
+    _render_gauss_markov_theorem()
     render_inference_refresher()
     application, intuition, self_test = topic_tabs(TOPIC_KEY)
     with application:

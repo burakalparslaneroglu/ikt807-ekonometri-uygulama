@@ -92,11 +92,15 @@ def test_konu02_gauss_markov_panel_and_existing_navigation():
     app.query_params.update(konu="02", sekme="sezgi", deney="4")
     app.run()
     assert not app.exception
-    panel = next(e for e in app.expander if "Gauss–Markov" in e.label)
-    assert len(panel.latex) == 2
+    panel = next(e for e in app.expander if "Gauss–Markov teoremi" in e.label)
+    assert len(panel.latex) == 4
     assert not panel.code
     prose = "\n".join(m.value for m in panel.markdown)
-    assert "Normallik gerekmez" in prose
+    assert "Linear (doğrusal)" in prose
+    assert "Unbiased (sapmasız)" in prose
+    assert "Best (en küçük varyans)" in prose
+    labels = [e.label for e in app.expander]
+    assert labels.index("Gauss–Markov varsayımları · Notlar §2.5") < labels.index("OLS'nin örnekleme özellikleri · Notlar §2.5") < labels.index(panel.label)
     assert "yeniden BLUE yapmaz" in prose
     assert "koşullu sapmasız" in prose
     assert [t.label for t in app.tabs] == ["Uygulama", "Sezgi", "Kendini sına"]
