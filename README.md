@@ -17,7 +17,7 @@ Yeni yapı **bütün konular (1–12)** için hazırdır:
 |---|---|---|---|
 | 1 | §1.13, CPS, 39 kontrol | koşullu ortalama ve OLS doğrusu; artıkların cebirsel özellikleri; OLS eğimi ve nedensel etki | 25 soru |
 | 2 | §2.13, CPS, 19 kontrol: klasik/HC1 SH, Breusch–Pagan, doğrusal birleşim, delta yöntemi | heteroskedastisite; FWL ve eksik değişken; kümelenmiş veri | 24 soru |
-| 3 | §3.15, DDK2011, 26 kontrol: denge tablosu, ham ve kovaryat ayarlı tracking etkisi (okul-kümeli), seçilmiş alt grup | seçim ayrıştırması; ölçüm hatası; büyük örneklem ve içsellik (Monte Carlo) | 24 soru |
+| 3 | §3.8, DDK2011, 26 kontrol: denge tablosu, ham ve kovaryat ayarlı tracking etkisi (okul-kümeli), seçilmiş alt grup | 1 seçim ayrıştırması, 4 yanlış kontrol, 2 ölçüm hatası, 3 büyük örneklem ve içsellik (Monte Carlo) | 24 soru |
 | 4 | §4.17, Card1995, 14 kontrol: OLS, ilk aşama, indirgenmiş biçim, 2SLS, ilk aşama F, Wald oranı, elle ikinci aşama | Wald oranı ve dışlama kısıtı; zayıf araç (Monte Carlo); LATE | 24 soru |
 | 5 | §5.15 ve §5.9 Tablo 5.1, CPS, 58 kontrol: LPM, Logit, Probit, AME (türev ve sonlu fark), ölçek çarpanı, yaş profili | LPM ve Logit; ölçek normalizasyonu; kukla değişkende türev ve sonlu fark | 24 soru |
 | 6 | §6.16, CHJ2004, 44 kontrol: veri zinciri, spline'lı OLS/LAD/Tobit profilleri, Tobit'in üç hedefi ve model kontrolü | sansürleme (Tablo 6.2); Heckman iki aşama (Tablo 6.3); dışlama kısıtı olmadan Heckman (Monte Carlo) | 24 soru |

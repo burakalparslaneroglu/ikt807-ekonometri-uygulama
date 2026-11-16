@@ -1,6 +1,6 @@
 """Konu 3 genel uygulaması: atanmış bir tedaviyi seçilmiş alt gruptan ayırmak.
 
-Notlardaki §3.15'in beş adımı aynı numaralarla ve aynı işlemlerle, verisi değiştirilebilir biçimde yazılır (``build``):
+Notlardaki §3.8'in beş adımı aynı numaralarla ve aynı işlemlerle, verisi değiştirilebilir biçimde yazılır (``build``):
 denge tablosu, ham ve kovaryat ayarlı fark, seçilmiş grubun başlangıç farkı ve tanımlama soruları. Alternatif örnek
 Di Tella ve Schargrodsky (2004) verisidir (Hansen'in arşivindeki ``DS2004.dta``): 1994 Buenos Aires saldırısından sonra
 Yahudi kurumu bulunan bloklara verilen polis koruması. Atama rastgele değildir; metinler koşullu bağımsızlık
@@ -62,7 +62,7 @@ from core.labs.spec import (
 )
 
 TOPIC = "konu03"
-SECTION = "3.15"
+SECTION = "3.8"
 SONUC, TEDAVI, ATAMA, SECILMIS, SECIM = "sonuc", "tedavi", "atama", "secilmis", "secim"
 T01, S01 = "tedavi01", "secilmis01"
 """Kendi verinde türetilen göstergeler (``kendi_veri.RESERVED_CODES``: öğrencinin sütunlarına verilmez)."""
@@ -198,7 +198,7 @@ def _steps(plan: Plan, texts: dict, exact: bool) -> tuple[LabStep, ...]:
                 note=NoteRef(SECTION, 4), explanation=texts[4][0], operations=tuple(step4_ops),
                 checks=tuple(step4_checks), takeaway=texts[4][1], code_note=texts.get("kod4", ""),
                 note_for=texts.get((4, "not"))),
-        LabStep(number=5, title="Makale çıktısını okurken sorulacak tanımlama soruları", note=NoteRef("3.15.5", 0),
+        LabStep(number=5, title="Makale çıktısını okurken sorulacak tanımlama soruları", note=NoteRef("3.8.5", 0),
                 explanation=QUESTIONS, takeaway=texts[5][1], note_for=texts.get((5, "not"))),
     )
 

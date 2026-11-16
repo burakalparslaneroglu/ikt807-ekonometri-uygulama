@@ -136,10 +136,10 @@ STEPS = (
             "kesinlikle güçlüdür\" evrensel bir kural değildir. Dolaylı en küçük kareler oranı "
             "$\\hat\\lambda/\\hat\\pi=0{,}04207/0{,}31990\\approx0{,}1315$, 2SLS katsayısının kendisidir; tablodaki "
             "yuvarlanmış değerlerle $0{,}0421/0{,}3199\\approx0{,}1316$ çıkar, fark yalnız yuvarlamadandır. "
-            "OLS'nin kesin yüzde dönüşümü yaklaşık %7,8, 2SLS'ninki %14,1; ancak "
-            "\"IV daha büyük, o halde OLS aşağı yanlı\" sonucu otomatik değildir: araç varsayımları, ölçüm hatası, "
-            "heterojen eğitim getirileri ve IV'nin hangi alt popülasyonun yerel etkisini tanımladığı birlikte "
-            "düşünülmelidir."
+            "Diğer regresörler sabitken koşullu log ücret modelindeki geometrik ortalama dönüşümü "
+            "OLS ile yaklaşık %7,8, 2SLS ile %14,1. Bu farkı yorumlamak için araç geçerliliği, ölçüm hatası, "
+            "etki heterojenliği ve örnekleme belirsizliği birlikte ele alınır. Eğitim yılı çok değerlidir. "
+            "İkili tedavi için kullanılan LATE formülü bu örneğe doğrudan uygulanmaz."
         ),
         code_note=(
             "2SLS standart hatası üç dilde aynı ayarla hesaplanır: Python `debiased=True`, R "
@@ -212,7 +212,7 @@ STEPS = (
             "2. ilk aşama katsayıları ve zayıf araç tanıları,\n"
             "3. hangi değişkenlerin araç, hangilerinin dahil edilen dışsal kontrol olduğu,\n"
             "4. 2SLS katsayısı ve uygun robust/küme standart hatası,\n"
-            "5. birden fazla araç varsa aşırı tanımlama sonuçları,\n"
+            "5. model aşırı tanımlıysa test sonuçları,\n"
             "6. IV estimand'ının hangi popülasyona ilişkin olduğunun tartışılması,\n"
             "7. aracın dışlama kısıtını destekleyen kurumsal gerekçe."
         ),

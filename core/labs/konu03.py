@@ -1,6 +1,6 @@
 """Konu 3 uygulama laboratuvarı: rastgele atama ile seçilmiş alt grubu ayırmak.
 
-Ders notları §3.15'in (Adım 1–4 ve §3.15.5) birebir karşılığıdır. Veri: Hansen'in
+Ders notları §3.8'in (Adım 1–4 ve §3.8.5) birebir karşılığıdır. Veri: Hansen'in
 DDK2011 dosyası (Duflo, Dupas ve Kremer 2011, Kenya okul deneyi). Her ``Check`` notlarda
 basılı bir sayıdır; p-değerleri notlardaki gibi normal yaklaşımla hesaplanır.
 """
@@ -22,7 +22,7 @@ from core.labs.spec import (
     StatTarget,
 )
 
-SECTION = "3.15"
+SECTION = "3.8"
 FRAME = "ddk"
 CLUSTER = "schoolid"
 CONTROLS = ("std_mark", "girl", "agetest", "sbm", "etpteacher")
@@ -57,11 +57,10 @@ STEPS = (
         title="Araştırma sorusu ve atama birimi",
         note=NoteRef(SECTION, 1),
         explanation=(
-            "Temel soru: öğrencileri başlangıç başarısına göre sınıflara ayıran **tracking** uygulamasının "
-            "dönem sonu toplam test puanına etkisi. Müdahale öğrenci düzeyinde değil, **okul düzeyinde** "
-            "atanmıştır; aynı okuldaki öğrencilerin hata terimleri bağımsız kabul edilmemelidir. Çıkarımda "
-            "okul düzeyinde kümelenmiş standart hata kullanmak tasarımın parçasıdır. Analiz örneklemi, toplam "
-            "test puanı gözlenen öğrencilerdir."
+            "Her okul öğrencileri iki şubeye ayırır. **Tracking** okullarında şubeler başlangıç "
+            "puanına göre, diğer okullarda ise kurayla oluşturulur. Hangi kuralın uygulanacağı "
+            "**okul düzeyinde** rassal atanır. Gözlem birimi öğrencidir. Aynı okul içindeki bağımlılık "
+            "için okul-kümeli standart hata kullanılır."
         ),
         operations=(
             LoadHansen("ddk2011", "DDK2011.dta", FRAME),
@@ -70,9 +69,9 @@ STEPS = (
         ),
         checks=(Check("Analiz örneklemi (N)", StatTarget(FRAME, "totalscore", "count"), 5795, decimals=0),),
         takeaway=(
-            "Estimand, rastgele atanan tracking programının ortalama etkisidir. Randomization, tedavi göstergesi "
-            "ile potansiyel sonuçlar arasındaki bağımsızlığı tasarımla destekler; regresyon kontrolleri "
-            "tanımlamayı yaratmak için değil, dengesizlikleri azaltmak ve hassasiyeti artırmak için kullanılır."
+            "Sorumuz, başarıya göre gruplama kuralına atanmanın öğrencinin dönem sonu puanına ortalama etkisidir. "
+            "Nedensel yorumu okulların kurayla iki kurala ayrılması destekler. Önce oluşan grupların "
+            "gözlenen özelliklerini karşılaştıracağız."
         ),
         code_note=(
             "Hansen'in DDK2011 dosyası toplam puanı eksik öğrencileri zaten dışarıda bırakır; eksik değer "
@@ -84,16 +83,17 @@ STEPS = (
         title="Denge tablosunu mekanik bir sınav gibi okumamak",
         note=NoteRef(SECTION, 2, ("Tablo 3.1",)),
         explanation=(
-            "Her başlangıç değişkeni için $x_i=\\alpha+\\delta\\,tracking_i+e_i$ regresyonu okul düzeyinde "
-            "kümelenmiş standart hatayla tahmin edilir; $\\hat\\delta$ iki grup arasındaki farktır. Her "
-            "regresyon o değişkenin gözlendiği öğrencilerle yapılır, bu yüzden N satırdan satıra değişir."
+            "Bu adımda sonuç puanının yerine tabloda adı verilen özelliği koyuyoruz. "
+            "$x_i=\\alpha+\\delta\\,tracking_i+e_i$ regresyonunda $\\hat\\delta$, tracking okullarındaki "
+            "öğrenci ortalamasından diğer okullardaki öğrenci ortalamasının çıkarılmasıdır. "
+            "Her satır o özelliğin gözlendiği öğrencileri kullanır."
         ),
         operations=tuple(_balance_model(variable) for variable, *_ in BALANCE)
         + (
             EffectTable(
                 tuple((label, f"d_{variable}", "tracking") for variable, label, *_ in BALANCE),
                 "tablo_31",
-                title="Tablo 3.1: tracking grupları arasında seçilmiş başlangıç değişkeni farkları",
+                title="Tablo 3.1: tracking grupları arasında seçilmiş özelliklerin farkları",
                 se_label="Küme SH",
             ),
         ),
@@ -108,11 +108,11 @@ STEPS = (
         ),
         reproducibility=ReproClass.CONVENTION,
         takeaway=(
-            "Bazı p-değerlerinin yüzde 5 veya yüzde 10'un altında olması randomization'ın başarısız olduğunu "
-            "kanıtlamaz. Rastgele atama sonlu örneklemde her kovaryatın iki grupta tam eşit olacağını garanti "
-            "etmez; çok sayıda kovaryat incelenince bazı farkların yalnız örnekleme değişkenliğiyle belirgin "
-            "görünmesi olağandır. Denge tablosu bir geçerlik sınavı değil, örneklem kompozisyonunu anlamak ve "
-            "önceden belirlenmiş kovaryat ayarlamasının yararını değerlendirmek için kullanılır."
+            "Başlangıç standart puanı farkı −0,0314 ve p=0,024. İlk sayı farkın büyüklüğünü, p-değeri "
+            "ise sıfır farka göre standart hatasıyla değerlendirildiğinde ne kadar sıra dışı göründüğünü anlatır. "
+            "Okulları yeniden kurayla ayırsak başlangıç ortalamaları biraz değişirdi. Kuranın nasıl yapıldığını "
+            "deney protokolünden öğreniriz. Denge tablosu gerçekleşen örneklemi betimler. Sırada aynı hesabı "
+            "dönem sonu puanına uygulayacağız."
         ),
         code_note=P_VALUE_NOTE,
     ),
@@ -148,10 +148,12 @@ STEPS = (
         ),
         reproducibility=ReproClass.CONVENTION,
         takeaway=(
-            "İki nokta tahmini birbirine yakın: program etkisi yaklaşık 1,3–1,4 test puanı. p-değerinin 0,074'ten "
-            "0,049'a geçmesi farklı bir ekonomik hikâye değildir; \"anlamlı/anlamsız\" ikili dili yanıltıcıdır. "
-            "Ayrıca sütunlar arasında örneklem değişir (5.795 → 5.135): fark yalnız \"kontroller eklendi\" diye "
-            "yorumlanmamalı, örneklem kompozisyonunun da değiştiği görülmelidir."
+            "Sıfır etki için çift taraflı testte tahminleri okul-kümeli standart hatalarına böleriz. "
+            "Ham ve ayarlı model için oranlar yaklaşık 1,79 ve 1,97. İkincisi 1,96 eşiğini az farkla aşar. "
+            "Nokta tahminleri 1,258 ve 1,375 puandır. Yaklaşık %95 güven aralıkları [−0,121; 2,637] "
+            "ve [0,006; 2,745]. Eşik test kararını değiştirir. Etki büyüklüğünü nokta tahmini ve aralığıyla "
+            "değerlendiririz. Hem kovaryatlar hem de örneklem değişir (5.795 → 5.135). "
+            "Kovaryatların katkısını görmek için ham modeli de aynı 5.135 öğrenciyle tahmin etmek gerekir."
         ),
         code_note=P_VALUE_NOTE,
     ),
@@ -160,10 +162,11 @@ STEPS = (
         title="Aynı veride seçilmiş bir grubun neden nedensel karşılaştırma olmadığını görmek",
         note=NoteRef(SECTION, 4),
         explanation=(
-            "Tracking okullarında öğrenciler başlangıç başarısına göre düşük ve yüksek akışlara ayrılmıştır. "
-            "`lowstream` göstergesi rastgele tedavi değildir; başlangıç performansına göre mekanik olarak oluşur. "
-            "Bunu görmek için yalnız tracking okullarında $std\\_mark_i=\\alpha+\\delta\\,lowstream_i+e_i$ "
-            "regresyonunu tahmin ederiz."
+            "İlk üç adımda okullar arası politika farkını inceledik. Şimdi yalnız tracking okullarındayız. "
+            "**Alt başarı şubesi**, o okulun başlangıç sınavı sıralamasında alt yarıdaki öğrenciler için "
+            "oluşturulur. **lowstream=1** alt şubeye, **lowstream=0** üst şubeye ilk atamayı gösterir. "
+            "$std\\_mark_i=\\alpha+\\delta\\,lowstream_i+e_i$ regresyonuyla iki şubenin başlangıç "
+            "standart puanı farkını hesaplarız."
         ),
         operations=(
             OLS("akim", FRAME, "std_mark", ("lowstream",), vcov="cluster", cluster=CLUSTER, where=("tracking", 1.0)),
@@ -179,10 +182,10 @@ STEPS = (
             _coef("akim", "lowstream", 0.016, "Küme SH", "se", 3),
         ),
         takeaway=(
-            "Düşük akıştaki öğrencilerin başlangıç performansı sistematik biçimde çok daha düşüktür. Dönem sonu "
-            "puanını düşük ve yüksek akış arasında doğrudan karşılaştırmak lowstream'in nedensel etkisini "
-            "vermez: seçim, değişkenin tanımına gömülüdür. Aynı veri setinde tracking için randomization güçlü "
-            "bir tanımlama kaynağıdır; lowstream karşılaştırması için aynı argüman kullanılamaz."
+            "Alt şube, daha başlangıçta ortalama 1,574 standartlaştırılmış puan birimi geridedir. "
+            "Bu fark şubelerin oluşturulma kuralını gösterir. Dönem sonu farkı ise şubenin olası etkisini "
+            "ve başlangıçtan gelen ayrışmayı birlikte yansıtabilir. Bu adımın amacı §3.3'teki seçim farkını "
+            "aynı veri setinde gözle görünür kılmaktır."
         ),
         code_note=(
             "Kodda kritik satır yalnız regresyon formülü değildir: küme değişkeni (`schoolid`) atama biriminin "
@@ -193,15 +196,15 @@ STEPS = (
     LabStep(
         number=5,
         title="Makale çıktısını okurken sorulacak tanımlama soruları",
-        note=NoteRef("3.15.5", 0),
+        note=NoteRef("3.8.5", 0),
         explanation=(
-            "1. Tedavi nasıl atanmıştır: rastgele mi, politika kuralıyla mı, bireysel seçimle mi?\n"
-            "2. Atama birimi ile gözlem birimi aynı mıdır?\n"
-            "3. Standart hatalar hangi düzeyde kümelenmiştir?\n"
-            "4. Kovaryatlar tedaviden önce mi ölçülmüştür?\n"
-            "5. Kovaryat eklenince örneklem değişiyor mu?\n"
-            "6. Sonuç \"program etkisi\" mi, yoksa seçilmiş gruplar arası koşullu fark mı?\n"
-            "7. Yalnız p-değerinin eşik değiştirmesine bakılarak ekonomik sonuç abartılıyor mu?"
+            "1. **Tasarım.** Hangi politika, hangi birime ve hangi kuralla atanmıştır? "
+            "Denge tablosu gerçekleşen örneklem hakkında ne gösteriyor?\n"
+            "2. **Tahmin ve belirsizlik.** Ham ve ayarlı modeller hangi öğrencileri kullanıyor? "
+            "Kovaryatlar ne zaman ölçülmüş ve standart hatalar hangi düzeyde kümelenmiş? "
+            "Katsayılar ve güven aralıkları, yüzde 5 eşiğiyle değişen test kararının yanında nasıl okunmalı?\n"
+            "3. **Yorum sınırı.** Okullar arası politika farkı ile alt ve üst şube arasındaki ham fark "
+            "hangi farklı soruları yanıtlıyor?"
         ),
         takeaway=(
             "Tanımlama, regresyon komutundan önce gelir. Aynı OLS komutu rastgele atanmış bir tedavi katsayısı "

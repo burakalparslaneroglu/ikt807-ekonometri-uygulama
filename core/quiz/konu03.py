@@ -56,7 +56,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="k03", concept="araci-degisken-kontrolu", note=_note("3.10"),
+        key="k03", concept="araci-degisken-kontrolu", note=_note("3.7"),
         prompt=(
             "Tedavinin sonucu etkilediği kanal üzerindeki bir **aracı** (mediator) değişkeni regresyona kontrol "
             "olarak eklemek ne yapar?"
@@ -69,7 +69,7 @@ QUESTIONS = (
         ), correct=0),
         explanation=(
             "İdeal kontrol tedaviden önce belirlenmiş ortak nedendir. Aracı değişkeni kontrol etmek toplam etkiyi değil, "
-            "o kanal dışındaki etkiyi tahmin etmeye yol açar; kontrol sayısını artırmak modeli otomatik iyileştirmez (§3.10)."
+            "o kanal dışındaki etkiyi tahmin etmeye yol açar; kontrol sayısını artırmak modeli otomatik iyileştirmez (§3.7)."
         ),
     ),
     Question(
@@ -90,7 +90,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="k05", concept="kovaryat-orneklem-degisimi", note=_note("3.15", 3),
+        key="k05", concept="kovaryat-orneklem-degisimi", note=_note("3.8", 3),
         prompt=(
             "DDK uygulamasında kovaryat ayarlı modelin $n$'si ham farktan küçüktür (5.135 < 5.795). "
             "Bunun nedeni nedir?"
@@ -103,11 +103,11 @@ QUESTIONS = (
         ), correct=1),
         explanation=(
             "Sütunlar arası fark yalnız \"kontroller eklendi\" değildir; örneklem kompozisyonu da değişmiştir. Bir tabloyu "
-            "okurken her sütunun N'sine bakılmalıdır (§3.15, Adım 3)."
+            "okurken her sütunun N'sine bakılmalıdır (§3.8, Adım 3)."
         ),
     ),
     Question(
-        key="k06", concept="r2-tanimlama-kaniti-degil", note=_note("3.11"),
+        key="k06", concept="r2-tanimlama-kaniti-degil", note=_note("3.13"),
         prompt=(
             "Bir tezde \"modelimizin $R^2$'si 0,85; dolayısıyla eğitim katsayısı nedensel etkiyi ölçer\" yazıyor. "
             "Bu çıkarımdaki hata nedir?"
@@ -120,11 +120,11 @@ QUESTIONS = (
         ), correct=3),
         explanation=(
             "Güçlü biçimde endojen bir değişken sonucu çok iyi öngörebilir; tersine rastgele bir deneyde etki temiz "
-            "tanımlansa bile $R^2$ düşük olabilir. Tahmin sorusu ile nedensel soru farklıdır (§3.11)."
+            "tanımlansa bile $R^2$ düşük olabilir. Tahmin sorusu ile nedensel soru farklıdır (§3.13)."
         ),
     ),
     Question(
-        key="k07", concept="secim-mekanizmasi-aciklanmali", note=_note("3.8.3"),
+        key="k07", concept="secim-mekanizmasi-aciklanmali", note=_note("3.10.3"),
         prompt="\"$X$ bireyin kendi seçimi olduğu için endojendir\" ifadesi neden tek başına yeterli değildir?",
         answer=MultipleChoice((
             "Seçim mekanizmasının sonuç denklemindeki gözlenmeyen bileşenle neden bağlantılı olduğu açıklanmalıdır",
@@ -134,7 +134,7 @@ QUESTIONS = (
         ), correct=0),
         explanation=(
             "Karar değişkeni, kararı etkileyen gözlenmeyen yetenek veya beklenti sonucu da etkiliyorsa endojendir. İyi bir "
-            "çalışma endojenlik iddiasını ekonomik davranış mekanizmasıyla temellendirir (§3.8.3)."
+            "çalışma endojenlik iddiasını ekonomik davranış mekanizmasıyla temellendirir (§3.10.3)."
         ),
     ),
     # --- Doğru–yanlış -------------------------------------------------------------
@@ -167,8 +167,9 @@ QUESTIONS = (
         ),
         answer=TrueFalse(False),
         explanation=(
-            "Rassal atama sonlu örneklemde tam denge garanti etmez; çok sayıda kovaryat incelenince bazı farkların yalnız "
-            "şansla belirgin görünmesi mümkündür. DDK Tablo 3.1'de beş kovaryattan dördünün p < 0,10 olduğunu görün (§3.4)."
+            "Okullar tekrar kurayla bölünse grup ortalamaları her kurada biraz değişebilirdi. "
+            "DDK'da başlangıç standart puanı farkı −0,0314 ve p=0,024'tür. Denge tablosu gerçekleşen örneklemi, "
+            "deney protokolü ise atamanın nasıl yapıldığını açıklar (§3.8, Adım 2)."
         ),
     ),
     Question(
@@ -181,7 +182,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="d05", concept="ols-projeksiyon-hedefini-tutarli-tahmin-eder", note=_note("3.7"),
+        key="d05", concept="ols-projeksiyon-hedefini-tutarli-tahmin-eder", note=_note("3.9"),
         prompt=(
             "İçsellik altında da OLS kendi hedefi olan doğrusal projeksiyon katsayısını tutarlı tahmin eder; sorun, "
             "bu hedefin yapısal parametreden farklı olmasıdır."
@@ -189,11 +190,11 @@ QUESTIONS = (
         answer=TrueFalse(True),
         explanation=(
             "$\\beta^*=\\beta+\\{\\mathbb E[XX']\\}^{-1}\\mathbb E[Xe]$ ve $\\hat\\beta_{OLS}\\to_p\\beta^*$. OLS "
-            "\"yanlış hesap\" yapmaz; doğru biçimde farklı bir anakütle nesnesini tahmin eder (§3.7)."
+            "\"yanlış hesap\" yapmaz; doğru biçimde farklı bir anakütle nesnesini tahmin eder (§3.9)."
         ),
     ),
     Question(
-        key="d06", concept="icsellikte-kapsama-sifira-gider", note=_note("3.9"),
+        key="d06", concept="icsellikte-kapsama-sifira-gider", note=_note("3.11"),
         prompt=(
             "İçsellik varken örneklem büyüdükçe, OLS'nin %95 güven aralığının yapısal parametreyi kapsama olasılığı "
             "sıfıra yaklaşır."
@@ -201,11 +202,11 @@ QUESTIONS = (
         answer=TrueFalse(True),
         explanation=(
             "Standart hata $1/\\sqrt n$ hızıyla küçülür ama aralığın merkezi $\\beta^*\\neq\\beta$ etrafında kalır; "
-            "sonunda aralık $\\beta$'yı dışarıda bırakır. Sezgi Deney 3'te n'yi artırıp kapsamanın düştüğünü görün (§3.9)."
+            "sonunda aralık $\\beta$'yı dışarıda bırakır. Sezgi Deney 3'te n'yi artırıp kapsamanın düştüğünü görün (§3.11)."
         ),
     ),
     Question(
-        key="d07", concept="collider-kontrolu", note=_note("3.10"),
+        key="d07", concept="collider-kontrolu", note=_note("3.7"),
         prompt=(
             "Tedavinin ve sonucun ortak sonucu olan bir değişkeni (collider) kontrol etmek, daha önce kapalı olan bir "
             "ilişki yolunu açarak yeni yanlılık yaratabilir."
@@ -213,12 +214,12 @@ QUESTIONS = (
         answer=TrueFalse(True),
         explanation=(
             "Collider'a koşullanmak, iki nedeni arasında veride olmayan bir ilişki yaratır. \"Bütün mevcut değişkenleri "
-            "ekledim\" yaklaşımı nedensel hedef için hatalı olabilir (§3.10)."
+            "ekledim\" yaklaşımı nedensel hedef için hatalı olabilir (§3.7)."
         ),
     ),
     # --- Boşluk doldurma ---------------------------------------------------------
     Question(
-        key="b01", concept="zayiflama-yonu", note=_note("3.8.4"),
+        key="b01", concept="zayiflama-yonu", note=_note("3.10.4"),
         prompt="Açıklayıcı değişkendeki klasik ölçüm hatası OLS eğimini **(1)** ______ doğru çeker.",
         answer=FillBlanks((TextBlank(
             ("sıfıra", "sifira", "sıfır", "0'a", "0", "sıfır değerine"),
@@ -226,7 +227,7 @@ QUESTIONS = (
         ),)),
         explanation=(
             "plim $\\hat\\beta=\\beta\\cdot\\operatorname{Var}(Z)/\\{\\operatorname{Var}(Z)+\\operatorname{Var}(u)\\}$; "
-            "çarpan 0 ile 1 arasındadır (attenuation). Sezgi Deney 2'de Var(u) arttıkça eğim küçülür (§3.8.4)."
+            "çarpan 0 ile 1 arasındadır (attenuation). Sezgi Deney 2'de Var(u) arttıkça eğim küçülür (§3.10.4)."
         ),
     ),
     Question(
@@ -243,12 +244,12 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="b03", concept="atama-birimi", note=_note("3.15", 1),
+        key="b03", concept="atama-birimi", note=_note("3.8", 1),
         prompt="DDK deneyinde tracking müdahalesi öğrenci düzeyinde değil, **(1)** ______ düzeyinde atanmıştır.",
         answer=FillBlanks((TextBlank(("okul", "okullar", "okul düzeyinde", "school"), "okul"),)),
         explanation=(
             "Atama birimi okul olduğu için aynı okuldaki öğrencilerin hataları bağımsız sayılmaz ve standart hatalar okul "
-            "düzeyinde kümelenir; bu seçim tasarımın parçasıdır (§3.15, Adım 1)."
+            "düzeyinde kümelenir; bu seçim tasarımın parçasıdır (§3.8, Adım 1)."
         ),
     ),
     Question(
@@ -267,7 +268,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="b05", concept="standart-puan-yorumu", note=_note("3.15", 4),
+        key="b05", concept="standart-puan-yorumu", note=_note("3.8", 4),
         prompt=(
             "Tracking okullarında $std\\_mark$'ın $lowstream$ üzerine regresyonunda $\\hat\\delta=-1{,}574$. "
             "$std\\_mark$ standartlaştırılmış bir puan olduğundan, düşük akıştaki öğrencilerin başlangıç puanı "
@@ -277,7 +278,7 @@ QUESTIONS = (
         explanation=(
             "İkili göstergenin katsayısı grup ortalamaları farkıdır; sonuç standart sapma biriminde olduğu için fark "
             "yaklaşık 1,6 standart sapmadır. Bu büyüklük lowstream'in rastgele değil, başlangıç başarısına göre "
-            "oluştuğunu gösterir (§3.15, Adım 4)."
+            "oluştuğunu gösterir (§3.8, Adım 4)."
         ),
     ),
     # --- Denklem yazma -----------------------------------------------------------
@@ -300,7 +301,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="f02", concept="denge-fiyati", note=_note("3.8.2"),
+        key="f02", concept="denge-fiyati", note=_note("3.10.2"),
         prompt=(
             "Talep $Q=-\\beta_dP+u_d$ ve arz $Q=\\beta_sP+u_s$ iken denge fiyatı $P$'yi $u_d$, $u_s$, $\\beta_d$ ve "
             "$\\beta_s$ cinsinden yazın."
@@ -318,11 +319,11 @@ QUESTIONS = (
         ),
         explanation=(
             "İki denklemi eşitleyip $P$'yi çözün. Denge fiyatı $u_d$'yi içerdiği için talep denkleminde $P$ ile $u_d$ "
-            "ilişkilidir: eşanlılık bir içsellik kaynağıdır (§3.8.2)."
+            "ilişkilidir: eşanlılık bir içsellik kaynağıdır (§3.10.2)."
         ),
     ),
     Question(
-        key="f03", concept="zayiflama-olasilik-limiti", note=_note("3.8.4"),
+        key="f03", concept="zayiflama-olasilik-limiti", note=_note("3.10.4"),
         prompt=(
             "Klasik ölçüm hatasında ($X=Z+u$, $Y=\\beta Z+\\varepsilon$, $\\operatorname{Cov}(Z,\\varepsilon)=0$) basit regresyon eğiminin olasılık limitini $\\beta$, "
             "$\\operatorname{Var}(Z)$ ve $\\operatorname{Var}(u)$ cinsinden yazın."
@@ -341,11 +342,11 @@ QUESTIONS = (
         ),
         explanation=(
             "Çarpan (güvenilirlik oranı) 0 ile 1 arasındadır; eğim sıfıra doğru çekilir. Sezgi Deney 2'de Var(Z) = 1 "
-            "iken çarpan 1/(1 + Var(u))'dur (§3.8.4)."
+            "iken çarpan 1/(1 + Var(u))'dur (§3.10.4)."
         ),
     ),
     Question(
-        key="f04", concept="olcum-hatasi-kovaryansi", note=_note("3.8.4"),
+        key="f04", concept="olcum-hatasi-kovaryansi", note=_note("3.10.4"),
         prompt=(
             "$X=Z+u$ ve $Y=\\beta X+v$, $v=\\varepsilon-\\beta u$ olsun ($u$, $Z$'den ve $\\varepsilon$'dan bağımsız; $\\operatorname{Cov}(Z,\\varepsilon)=0$). "
             "$\\operatorname{Cov}(X,v)$'yi $\\beta$ ve $\\operatorname{Var}(u)$ cinsinden yazın."
@@ -362,11 +363,11 @@ QUESTIONS = (
         ),
         explanation=(
             "$\\operatorname{Cov}(Z+u,\\varepsilon-\\beta u)=-\\beta\\operatorname{Var}(u)$; $\\beta\\neq0$ ve $\\operatorname{Var}(u)>0$ ise sıfırdan farklıdır: gözlenen $X$ yeni hata "
-            "terimiyle ilişkilidir, yani ölçüm hatası $X$'i endojen yapar (§3.8.4)."
+            "terimiyle ilişkilidir, yani ölçüm hatası $X$'i endojen yapar (§3.10.4)."
         ),
     ),
     Question(
-        key="f05", concept="icsellik-olasilik-limiti", note=_note("3.9"),
+        key="f05", concept="icsellik-olasilik-limiti", note=_note("3.11"),
         prompt=(
             "$Y=\\alpha+\\beta X+e$ ve $\\operatorname{Cov}(X,e)\\neq0$ iken basit regresyon eğiminin olasılık limitini "
             "$\\beta$, $\\operatorname{Cov}(X,e)$ ve $\\operatorname{Var}(X)$ cinsinden yazın."
@@ -385,7 +386,7 @@ QUESTIONS = (
         ),
         explanation=(
             "İkinci terim $n$ ile sıfıra gitmez: içsellik bir tutarlılık ve tanımlama problemidir, örneklem büyütmek onu "
-            "düzeltmez (§3.9)."
+            "düzeltmez (§3.11)."
         ),
     ),
 )
@@ -400,6 +401,6 @@ KONU03_QUIZ = QuestionSet(
         "bir bölüme bağlıdır; yanlış cevaplarınız için tekrar edilecek bölümler en üstte listelenir. Bölüm sonu "
         "egzersizlerini tekrar etmez, onları tamamlar."
     ),
-    sections=("3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8.2", "3.8.3", "3.8.4", "3.9", "3.10", "3.11",
-              "3.15"),
+    sections=("3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9",
+              "3.10.2", "3.10.3", "3.10.4", "3.11", "3.13"),
 )

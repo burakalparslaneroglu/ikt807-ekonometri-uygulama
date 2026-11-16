@@ -104,7 +104,7 @@ def _collider(p):
 COLLIDER = SimExperiment(
     topic_key="konu03", number=4, title="Yanlış kontrol: rassal atamada bile yanlılık",
     question="Tedavi sonrası bir çarpışanı kontrol etmek neden yeni yanlılık yaratır?",
-    note=NoteRef("3.10", 0), parameters=(N, SimParameter("b", "D'nin kontrol M üzerindeki etkisi b", 0, 2, 1, 0.25,
+    note=NoteRef("3.7", 0), parameters=(N, SimParameter("b", "D'nin kontrol M üzerindeki etkisi b", 0, 2, 1, 0.25,
                                                                "b=0 iken D → M oku kaybolur; b>0 bu yolu oluşturur.")),
     dgp=lambda p: (r"D_i\sim\operatorname{Bernoulli}(0{,}5),\quad U_i,V_i,e_i\overset{ind}{\sim}N(0,1),\quad D_i\perp(U_i,V_i,e_i)",
                    rf"Y_i=\theta D_i+U_i+e_i,\quad\theta=1,\qquad M_i=bD_i+U_i+V_i,\quad b={number(p['b'],2)}",

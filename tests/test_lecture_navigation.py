@@ -56,6 +56,12 @@ def test_real_app_deep_link_and_manual_interaction():
     app.run()
     assert not app.exception
     assert app.radio(key="topic_selector").value == "konu03"
+    panel = next(e for e in app.expander if e.label.startswith("Ders akışı ·"))
+    assert len(panel.latex) == 1
+    first, ddk, second = [item.value for item in panel.markdown]
+    assert "§3.1–3.8" in first and "tracking" in ddk and "lowstream" in ddk
+    assert "§3.9–3.15" in second
+    assert [item.number for item in get_experiments("konu03")] == [1, 4, 2, 3]
     assert app.session_state["konu03_sekme"] == "Sezgi"
     assert app.segmented_control(key="konu03_sezgi_deney").value == 4
     assert app.slider(key="konu03_sezgi4_b").value == 2

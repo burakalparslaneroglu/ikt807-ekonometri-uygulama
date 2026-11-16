@@ -1,9 +1,9 @@
 """Konu 3 Sezgi deneyleri: tanımlama sorunlarını bilinen bir veri üretim süreciyle görmek.
 
 Deney 1  Ham grup farkı = tedavi etkisi + seçim farkı            (Notlar §3.3, §3.4)
-Deney 2  Ölçüm hatası: eğim neden sıfıra çekilir?                 (Notlar §3.8.4)
-Deney 3  Örneklem büyüdükçe içsellik kaybolur mu? (Monte Carlo)   (Notlar §3.9, §3.12)
-Deney 4  Yanlış kontrol: rassal atamada bile yanlılık            (Notlar §3.10)
+Deney 2  Ölçüm hatası: eğim neden sıfıra çekilir?                 (Notlar §3.10.4)
+Deney 3  Örneklem büyüdükçe içsellik kaybolur mu? (Monte Carlo)   (Notlar §3.11, §3.12)
+Deney 4  Yanlış kontrol: rassal atamada bile yanlılık            (Notlar §3.7)
 """
 
 from __future__ import annotations
@@ -192,7 +192,7 @@ MEASUREMENT = SimExperiment(
     topic_key=TOPIC, number=2,
     title="Ölçüm hatası: eğim neden sıfıra çekilir?",
     question="Açıklayıcı değişken hatalı ölçülürse OLS eğimi neyi tahmin eder?",
-    note=NoteRef("3.8.4", 0),
+    note=NoteRef("3.10.4", 0),
     parameters=(
         SAMPLE_SIZE,
         SimParameter("var_u", "Ölçüm hatası varyansı Var(u)", 0.0, 3.0, 1.0, 0.25,
@@ -298,7 +298,7 @@ LARGE_SAMPLE = SimExperiment(
     topic_key=TOPIC, number=3,
     title="Örneklem büyüdükçe içsellik kaybolur mu?",
     question="Gözlenmeyen bir karıştırıcı varken örneklemi büyütmek OLS'yi gerçek etkiye yaklaştırır mı?",
-    note=NoteRef("3.9", 0),
+    note=NoteRef("3.11", 0),
     parameters=(
         SimParameter("n", "Her örneklemdeki gözlem sayısı", 100, 5000, 100, 100,
                      "Her Monte Carlo tekrarı bu büyüklükte yeni bir örneklem çeker.", integer=True, decimals=0),
@@ -323,4 +323,5 @@ LARGE_SAMPLE = SimExperiment(
 )
 
 
-KONU03_EXPERIMENTS = (SELECTION, MEASUREMENT, LARGE_SAMPLE, COLLIDER)
+# Ders sırası: seçim ve kontrol seti, ardından yapısal içsellik.
+KONU03_EXPERIMENTS = (SELECTION, COLLIDER, MEASUREMENT, LARGE_SAMPLE)

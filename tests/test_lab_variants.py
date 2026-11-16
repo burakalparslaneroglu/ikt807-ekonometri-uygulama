@@ -44,11 +44,10 @@ from core.labs.spec import (
 )
 
 TOPICS = sorted(VARIANTS)
-NOTES_MD5 = "e6eb2b280607de0fe2a5b242b5c5a38d"
-"""Notlardaki 12 laboratuvarın üç dildeki bütün betik ve adım kodunun özeti. Notların kodu bilerek değiştirilirse bu
-değer de güncellenir. Son bilerek değişiklik (Blok B sonrası): Konu 4 (Card1995) ve Konu 6 (CHJ2004) betiklerinden
-"öğretim CSV'si de verilebilir" cümlesi kaldırıldı; bu iki öğretim CSV'sinde laboratuvarın ham değişkenleri yoktur.
-Önceki değer: 5fce77e8713442f6e9db5b93886716d1."""
+NOTES_MD5 = "e5a1711e3288593af5c5cf0797eaaaaa"
+"""Notlardaki 12 laboratuvarın üç dildeki bütün betik ve adım kodunun özeti.
+Son bilerek değişiklik: Konu 03 denge tablosunun başlığı, notlardaki kapsamıyla eşleştirildi.
+Üretilen kodda yalnız başlık yorumu değişti. Önceki değer: 4f9910be498097445eec61f809c75455."""
 SAMPLE_CHOICES = {
     "konu01": CustomChoices(
         roles={"sonuc": "Saatlik ücret (TL)", "aciklayici": "Eğitim yılı", "kontrol": "Deneyim (yıl)",

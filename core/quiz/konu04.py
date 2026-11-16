@@ -355,8 +355,9 @@ QUESTIONS = (
             shown=r"ATE=p_a\theta_a+p_c\theta_c+p_n\theta_n",
         ),
         explanation=(
-            "ATE bütün tiplerin ağırlıklı ortalamasıdır; IV ise yalnız $\\theta_c$'yi (LATE) tanımlar. İkisi ancak etkiler "
-            "tipler arasında aynıysa çakışır; Sezgi Deney 3'te karşılaştırın (§4.12)."
+            "ATE bütün tiplerin ağırlıklı ortalamasıdır; IV ise $\\theta_c$'yi (LATE) tanımlar. "
+            "Etkiler aynıysa eşitlik sağlanır. Heterojen etkiler de ağırlıklı ortalamada birbirini dengeleyebilir. "
+            "Sezgi Deney 3'te karşılaştırın (§4.12)."
         ),
     ),
     Question(
