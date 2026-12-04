@@ -241,7 +241,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="b03", concept="delta-yontemi-ame", note=_note("5.7.3"),
+        key="b03", concept="delta-yontemi-ame", note=_note("5.8.3"),
         prompt=(
             "AME'nin standart hatası, $\\hat\\beta$'nın kovaryans matrisinin **(1)** ______ yöntemiyle AME'ye "
             "aktarılmasıyla elde edilir."
@@ -251,7 +251,7 @@ QUESTIONS = (
             "AME katsayıların doğrusal olmayan bir fonksiyonudur: "
             "$\\operatorname{SH}=\\sqrt{\\boldsymbol a'\\widehat{\\boldsymbol V}_{\\hat\\beta}\\boldsymbol a}$. "
             "$\\boldsymbol a=\\nabla_\\beta AME(\\hat\\beta)$ gradyan vektörüdür. Hangi "
-            "$\\widehat{\\boldsymbol V}_{\\hat\\beta}$'nın (klasik mi, dayanıklı mı) kullanıldığı raporlanmalıdır (§5.7.3)."
+            "$\\widehat{\\boldsymbol V}_{\\hat\\beta}$'nın (klasik mi, dayanıklı mı) kullanıldığı raporlanmalıdır (§5.8.3)."
         ),
     ),
     Question(
@@ -384,6 +384,6 @@ KONU05_QUIZ = QuestionSet(
         "bir bölüme bağlıdır; yanlış cevaplarınız için tekrar edilecek bölümler en üstte listelenir. Bölüm sonu "
         "egzersizlerini tekrar etmez, onları tamamlar."
     ),
-    sections=("5.1", "5.3", "5.4", "5.4.1", "5.5", "5.6.1", "5.7.1", "5.7.2", "5.7.3", "5.8.1", "5.8.2", "5.9", "5.10",
+    sections=("5.1", "5.3", "5.4", "5.4.1", "5.5", "5.6.1", "5.7.1", "5.7.2", "5.8.1", "5.8.2", "5.8.3", "5.9", "5.10",
               "5.11", "5.12", "5.15"),
 )

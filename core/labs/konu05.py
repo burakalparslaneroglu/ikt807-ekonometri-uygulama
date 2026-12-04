@@ -228,7 +228,7 @@ STEPS = (
             "Yazılımın ilk çıktısı modelin ham Logit katsayılarıdır; ikinci çıktı olasılık ölçeğindeki ortalama marjinal "
             "etkilerdir. Sürekli değişkenlerde (yaş, eğitim) türevin, göstergelerde referans kategoriye göre tahmin edilen "
             "olasılık farkının örneklem ortalaması alınır: ırkta referans beyaz, bölgede Kuzeydoğu. Standart hatalar "
-            "dayanıklı kovaryans matrisinden delta yöntemiyle gelir (§5.7.3). Sonuç, §5.9'daki Tablo 5.1'dir."
+            "dayanıklı kovaryans matrisinden delta yöntemiyle gelir (§5.8.3). Sonuç, §5.9'daki Tablo 5.1'dir."
         ),
         operations=(
             ShowModel("logit"),
@@ -275,8 +275,8 @@ STEPS = (
         reproducibility=ReproClass.EXACT,
         takeaway=(
             "Siyah göstergesi için türev tabanlı yaklaşım −0,1598, doğru tanım olan sonlu fark −0,1617'dir. Bu örnekte fark "
-            "küçüktür, çünkü olasılıklar 0,5 civarında ve katsayı orta büyüklüktedir; katsayı büyüdükçe veya olasılıklar "
-            "0 ya da 1'e yaklaştıkça fark büyür (Sezgi Deney 3). Yazılımın marjinal etki komutunun göstergeleri nasıl "
+            "küçüktür. Yaklaşım hatası başlangıç indeksine, indeks değişimine ve bağlantının aralıktaki eğriliğine "
+            "bağlıdır (Sezgi Deney 3). Yazılımın marjinal etki komutunun göstergeleri nasıl "
             "ele aldığını her zaman kontrol edin."
         ),
     ),
@@ -286,7 +286,7 @@ STEPS = (
         note=NoteRef("5.15.6", 0),
         explanation=(
             "1. Sonuç değişkeninde 1 hangi olayı temsil ediyor?\n"
-            "2. Raporlanan sayılar ham Logit/Probit katsayısı mı, odds ratio mu, AME mi?\n"
+            "2. Raporlanan sayılar ham Logit/Probit katsayısı mı, odds oranı mı (§5.4.2), AME mi?\n"
             "3. Sürekli ve kukla değişkenler için aynı etki tanımı mı kullanılmış?\n"
             "4. Standart hatalar hangi kovaryans yapısına dayanıyor?\n"
             "5. Tahmin edilen olasılıklar $[0,1]$ aralığında mı ve model uç bölgelerde yeterli destek görüyor mu?\n"

@@ -44,7 +44,7 @@ from core.labs.spec import (
 )
 
 TOPICS = sorted(VARIANTS)
-NOTES_MD5 = "e5a1711e3288593af5c5cf0797eaaaaa"
+NOTES_MD5 = "ffdd0a5734e3121cae82cf489e8b4d86"
 """Notlardaki 12 laboratuvarın üç dildeki bütün betik ve adım kodunun özeti.
 Son bilerek değişiklik: Konu 03 denge tablosunun başlığı, notlardaki kapsamıyla eşleştirildi.
 Üretilen kodda yalnız başlık yorumu değişti. Önceki değer: 4f9910be498097445eec61f809c75455."""

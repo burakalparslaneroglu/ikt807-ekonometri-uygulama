@@ -267,7 +267,7 @@ def _spec(plan: Plan, texts: dict, *, source: str, title: str, dataset: str) -> 
 
 QUESTIONS = (
     "1. Sonuç değişkeninde 1 hangi olayı temsil ediyor?\n"
-    "2. Raporlanan sayılar ham Logit/Probit katsayısı mı, odds ratio mu, AME mi?\n"
+    "2. Raporlanan sayılar ham Logit/Probit katsayısı mı, odds oranı mı (§5.4.2), AME mi?\n"
     "3. Sürekli ve kukla değişkenler için aynı etki tanımı mı kullanılmış?\n"
     "4. Standart hatalar hangi kovaryans yapısına dayanıyor?\n"
     "5. Tahmin edilen olasılıklar $[0,1]$ aralığında mı ve model uç bölgelerde yeterli destek görüyor mu?\n"
@@ -303,7 +303,7 @@ FINITE_RULE = (
 AME_TABLE = (
     "Yazılımın ilk çıktısı modelin ham Logit katsayılarıdır; ikinci çıktı olasılık ölçeğindeki ortalama marjinal "
     "etkilerdir. Sürekli değişkenlerde türevin, göstergelerde referans kategoriye göre tahmin edilen olasılık farkının "
-    "örneklem ortalaması alınır. Standart hatalar dayanıklı kovaryans matrisinden delta yöntemiyle gelir (§5.7.3)."
+    "örneklem ortalaması alınır. Standart hatalar dayanıklı kovaryans matrisinden delta yöntemiyle gelir (§5.8.3)."
 )
 
 
@@ -402,7 +402,7 @@ ALT_TEXTS = {
         "etkilerdir. Sürekli değişkenlerde (yaş, hane büyüklüğü, gelir) türevin, göstergelerde referans kategoriye göre "
         "tahmin edilen olasılık farkının örneklem ortalaması alınır: eğitimde referans ilkokulu bitirmemiş hane reisi, "
         "cinsiyette erkek, medeni durumda evli olmayan hane reisi. Bölge göstergeleri modelde ama tabloda yoktur. "
-        "Standart hatalar dayanıklı kovaryans matrisinden delta yöntemiyle gelir (§5.7.3)."
+        "Standart hatalar dayanıklı kovaryans matrisinden delta yöntemiyle gelir (§5.8.3)."
     ),
     5: FINITE_RULE,
     6: "",

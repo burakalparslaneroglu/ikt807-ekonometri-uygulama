@@ -1,7 +1,7 @@
 """Konu 4 "Kendini sına" soru seti: araçsal değişkenler ve 2SLS.
 
 Her soru tek bir kavramı sınar ve notlardaki bir bölüme bağlıdır. Bölüm sonu egzersizlerindeki
-hesaplar (Wald oranı, moment türetmesi, rank, J testi, LATE hesabı) tekrar edilmez; buradaki
+hesaplar (Wald oranı, moment türetmesi, rank, J testi) tekrar edilmez; buradaki
 sorular aynı konuların farklı ve kısa yönlerini sınar.
 """
 
@@ -45,7 +45,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="k02", concept="tam-tanimlida-asiri-tanimlama-testi-yok", note=_note("4.10"),
+        key="k02", concept="tam-tanimlida-asiri-tanimlama-testi-yok", note=_note("4.11"),
         prompt=(
             "Card uygulamasındaki gibi tek araç–tek endojen regresörlü modelde aşırı tanımlama (Sargan/Hansen $J$) "
             "testi için ne söylenebilir?"
@@ -58,11 +58,11 @@ QUESTIONS = (
         ), correct=2),
         explanation=(
             "Aşırı tanımlama testi, fazladan moment koşullarının birbiriyle uyumunu sınar. Tam tanımlı modelde fazladan "
-            "moment yoktur; araç geçerliliği tamamen kurumsal argümana dayanır (§4.10)."
+            "moment yoktur; araç geçerliliği tamamen kurumsal argümana dayanır (§4.11)."
         ),
     ),
     Question(
-        key="k03", concept="kontroller-ilk-asamada", note=_note("4.14"),
+        key="k03", concept="kontroller-ilk-asamada", note=_note("4.13.4"),
         prompt=(
             "2SLS'i elle hesaplarken ilk aşamada dışsal kontrolleri unutup yalnız $X$'i $Z$ üzerine regres etmek "
             "neden hatalıdır?"
@@ -75,11 +75,11 @@ QUESTIONS = (
         ), correct=0),
         explanation=(
             "Dışsal kontroller hem ilk hem ikinci aşamada yer alır; yazılım 2SLS'i tek bir sistem olarak çözer. İlk "
-            "aşamadan kontrolü çıkarmak farklı bir tahmin edici üretir (§4.14)."
+            "aşamadan kontrolü çıkarmak farklı bir tahmin edici üretir (§4.13.4)."
         ),
     ),
     Question(
-        key="k04", concept="ilk-asama-f-turu", note=_note("4.14"),
+        key="k04", concept="ilk-asama-f-turu", note=_note("4.13.4"),
         prompt="Yazılımın otomatik raporladığı klasik ilk aşama $F$ istatistiği hangi durumda yanıltıcı olabilir?",
         answer=MultipleChoice((
             "Örneklem büyük olduğunda",
@@ -89,22 +89,19 @@ QUESTIONS = (
         ), correct=3),
         explanation=(
             "Çıktıdaki \"first stage F\" değerinin hangi tür F olduğu kontrol edilmelidir; heteroskedastik veya kümeli "
-            "tasarımda dayanıklı ilk aşama istatistiği gerekir. Card uygulamasında F, HC1 t istatistiğinin karesidir (§4.14)."
+            "tasarımda dayanıklı ilk aşama istatistiği gerekir. Card uygulamasında F, HC1 t istatistiğinin karesidir (§4.13.4)."
         ),
     ),
     Question(
-        key="k05", concept="monotonluk-defier-yok", note=_note("4.12"),
-        prompt="LATE yorumu için gereken monotonluk varsayımı hangi grubun var olmadığını söyler?",
+        key="k05", concept="card-katsayi-belirsizligi", note=_note("4.13.2"),
+        prompt="Card tablosunda nokta tahmini ve örnekleme belirsizliği birlikte nasıl okunur?",
         answer=MultipleChoice((
-            "Her zaman alanların (always-takers)",
-            "Hiç almayanların (never-takers)",
-            "Araç onları tedaviye ittiğinde tedaviden vazgeçenlerin (defiers)",
-            "Uyumluların (compliers)",
-        ), correct=2),
-        explanation=(
-            "Monotonluk $P\\{D_1-D_0<0\\}=0$ demektir: araç kimsenin tedavi alma olasılığını düşürmez. Defier olsaydı "
-            "Wald oranı uyumluların etkisinden farklı bir karışımı ölçerdi (§4.12)."
-        ),
+            "2SLS eğitim eğimi OLS eğiminden büyüktür ve standart hatası da daha büyüktür",
+            "2SLS eğitim eğimi daha büyüktür ve standart hatalar aynıdır",
+            "İki eğim eşittir ve OLS standart hatası daha büyüktür",
+            "2SLS eğitim eğimi ve standart hatası OLS'ninkinden küçüktür",
+        ), correct=0),
+        explanation="Tablo 4.1'de 2SLS eğimi 0,1315, HC1 standart hatası 0,0541'dir. OLS için karşılıkları 0,0747 ve 0,0036'dır (§4.13.2).",
     ),
     Question(
         key="k06", concept="xhat-anlami", note=_note("4.7"),
@@ -121,7 +118,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="k07", concept="hausman-reddetmeme-yorumu", note=_note("4.11"),
+        key="k07", concept="hausman-reddetmeme-yorumu", note=_note("4.12"),
         prompt="Bir Durbin–Wu–Hausman içsellik testi sıfır hipotezini reddetmiyor. Doğru yorum hangisidir?",
         answer=MultipleChoice((
             "OLS kesinlikle nedensel etkiyi ölçer",
@@ -131,7 +128,7 @@ QUESTIONS = (
         ), correct=3),
         explanation=(
             "Test geçerli ve yeterince güçlü bir araca dayanır. Zayıf veya geçersiz araçla OLS–IV farkı güvenilir bir "
-            "içsellik tanısı değildir; ekonomik endojenlik argümanının yerine geçmez (§4.11)."
+            "içsellik tanısı değildir; ekonomik endojenlik argümanının yerine geçmez (§4.12)."
         ),
     ),
     # --- Doğru–yanlış -------------------------------------------------------------
@@ -145,12 +142,12 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="d02", concept="f10-evrensel-degil", note=_note("4.9"),
+        key="d02", concept="f10-evrensel-degil", note=_note("4.10"),
         prompt="\"İlk aşama $F>10$\" kuralı, her tasarımda aracın yeterince güçlü olduğunu garanti eden evrensel bir eşiktir.",
         answer=TrueFalse(False),
         explanation=(
             "Kaba bir kuraldır. Araç sayısı, endojen regresör sayısı, heteroskedastisite ve hedeflenen testin boyut "
-            "bozulması daha dikkatli bir zayıf araç değerlendirmesi gerektirir (§4.9)."
+            "bozulması daha dikkatli bir zayıf araç değerlendirmesi gerektirir (§4.10)."
         ),
     ),
     Question(
@@ -166,7 +163,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="d04", concept="elle-ikinci-asama-sh", note=_note("4.17", 4),
+        key="d04", concept="elle-ikinci-asama-sh", note=_note("4.13", 4),
         prompt=(
             "Card uygulamasında elle ikinci aşamanın katsayısı 2SLS ile aynı (0,1315) olduğu için, o regresyonun HC1 "
             "standart hatası da 2SLS'in doğru standart hatasıdır."
@@ -174,17 +171,14 @@ QUESTIONS = (
         answer=TrueFalse(False),
         explanation=(
             "Katsayı aynıdır, çıkarım değil: tahmin edilen eğitim aynı örneklemden türetilmiştir ve ikinci aşama artığı "
-            "yapısal artık değildir. Uygulama Adım 4'teki tabloda iki standart hata farklıdır (§4.17, Adım 4)."
+            "yapısal artık değildir. Uygulama Adım 4'teki tabloda iki standart hata farklıdır (§4.13, Adım 4)."
         ),
     ),
     Question(
-        key="d05", concept="farkli-arac-farkli-late", note=_note("4.12"),
-        prompt="Tedavi etkileri heterojense, iki farklı geçerli araç farklı IV tahminleri (farklı LATE'ler) üretebilir.",
+        key="d05", concept="hausman-f-kalibrasyon", note=_note("4.12.3"),
+        prompt="Uygun ortak hata varyansı tahminiyle $H=k_2F_{WH}$ olsa bile klasik F ve asimptotik ki-kare kalibrasyonları farklı p-değerleri verebilir.",
         answer=TrueFalse(True),
-        explanation=(
-            "Her araç kendi uyumlularının etkisini tanımlar: üniversite yakınlığı ile mali yardım farklı gruplarda "
-            "tedavi kararını değiştirir. \"Etki kimin için?\" sorusu \"araç geçerli mi?\" kadar önemlidir (§4.12)."
-        ),
+        explanation="İki test aynı temel farkı değerlendirir. Sonlu örneklem p-değerleri kullanılan referans dağılımına bağlıdır (§4.12.3).",
     ),
     Question(
         key="d06", concept="dissallik-test-edilemez", note=_note("4.2.2"),
@@ -221,16 +215,10 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="b02", concept="uyumlu-tanimi", note=_note("4.12"),
-        prompt="Araç 1 olduğunda tedavi alan, araç 0 olduğunda almayan bireylere **(1)** ______ denir.",
-        answer=FillBlanks((TextBlank(
-            ("uyumlu", "uyumlular", "uyumlu birey", "complier", "compliers", "uyumlu grup"),
-            "uyumlular (compliers)",
-        ),)),
-        explanation=(
-            "$D_1=1$, $D_0=0$. Monotonluk ve diğer IV koşulları altında Wald oranı bu grubun ortalama etkisini, "
-            "LATE'i verir (§4.12)."
-        ),
+        key="b02", concept="log-ucret-geometrik-ortalama", note=_note("4.13.2"),
+        prompt="Sabit etkili log ücret modelinde $100\\{\\exp(\\beta)-1\\}$ dönüşümü, ücretin **(1)** ______ ortalamasındaki yüzde değişimi verir.",
+        answer=FillBlanks((TextBlank(("geometrik", "geometric"), "geometrik"),)),
+        explanation="Geometrik ortalama, ortalama log ücretin üssüdür. Nedensel yorum için IV tasarımı ve yapısal etki varsayımı gerekir (§4.13.2).",
     ),
     Question(
         key="b03", concept="sayma-kosulu", note=_note("4.6"),
@@ -258,7 +246,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="b05", concept="zayif-arac-yanlilik-yonu", note=_note("4.9"),
+        key="b05", concept="zayif-arac-yanlilik-yonu", note=_note("4.10"),
         prompt="Geçerli fakat zayıf bir araçla 2SLS tahmini sonlu örneklemde **(1)** ______ yönünde yanlı olabilir.",
         answer=FillBlanks((TextBlank(
             ("OLS", "OLS'nin", "OLS'ye", "OLS tahmini", "en küçük kareler", "EKK"),
@@ -266,7 +254,7 @@ QUESTIONS = (
         ),)),
         explanation=(
             "Araç zayıfladıkça 2SLS, OLS'nin olasılık limitine doğru kayabilir; dağılım normalden sapar ve güven "
-            "aralıkları yanıltıcı olabilir. Sezgi Deney 2'de π'yi küçültüp medyanı izleyin (§4.9)."
+            "aralıkları yanıltıcı olabilir. Sezgi Deney 2'de π'yi küçültüp medyanı izleyin (§4.10)."
         ),
     ),
     # --- Denklem yazma -----------------------------------------------------------
@@ -287,7 +275,7 @@ QUESTIONS = (
         ),
         explanation=(
             "$Y=\\beta(\\pi Z+v)+e=(\\beta\\pi)Z+(\\beta v+e)$, yani $\\lambda=\\beta\\pi$. IV'nin oran mantığı buradan "
-            "gelir; Card'da $\\hat\\lambda/\\hat\\pi=0{,}04207/0{,}31990\\approx0{,}1315$ (§4.3, §4.17.2)."
+            "gelir; Card'da $\\hat\\lambda/\\hat\\pi=0{,}04207/0{,}31990\\approx0{,}1315$ (§4.3, §4.13.2)."
         ),
     ),
     Question(
@@ -312,7 +300,7 @@ QUESTIONS = (
         ),
     ),
     Question(
-        key="f03", concept="tek-arac-f-t-kare", note=_note("4.17", 2),
+        key="f03", concept="tek-arac-f-t-kare", note=_note("4.13", 2),
         prompt=(
             "Tek dışlanmış araçlı ilk aşamada robust $F$ istatistiğini katsayı $\\hat\\pi$ ve standart hatası "
             "$\\operatorname{SH}(\\hat\\pi)$ cinsinden yazın."
@@ -329,36 +317,25 @@ QUESTIONS = (
         ),
         explanation=(
             "Tek kısıtta Wald $F$ istatistiği $t$'nin karesidir. Card'da $(0{,}3199/0{,}0851)^2\\approx14{,}14$ "
-            "(§4.17, Adım 2)."
+            "(§4.13, Adım 2)."
         ),
     ),
     Question(
-        key="f04", concept="ate-tip-karisimi", note=_note("4.12"),
-        prompt=(
-            "Anakütlede her zaman alan, uyumlu ve hiç almayan payları $p_a$, $p_c$, $p_n$; ortalama etkileri "
-            "$\\theta_a$, $\\theta_c$, $\\theta_n$ olsun (defier yok). ATE'yi yazın."
-        ),
+        key="f04", concept="wu-hausman-kareler-toplami", note=_note("4.12.1"),
+        prompt="Wu–Hausman ortak F istatistiğini kısıtlı ve kısıtsız SSE, kısıt sayısı $q$, gözlem sayısı $n$ ve kısıtsız katsayı sayısı $p$ ile yazın.",
         answer=Equation(
-            lhs="ATE",
+            lhs=r"F_{WH}",
             symbols=(
-                Symbol("pa", "p_a", "her zaman alan payı", 0.05, 0.4, aliases=("p_a",)),
-                Symbol("pc", "p_c", "uyumlu payı", 0.1, 0.6, aliases=("p_c",)),
-                Symbol("pn", "p_n", "hiç almayan payı", 0.05, 0.4, aliases=("p_n",)),
-                Symbol("ta", r"\theta_a", "her zaman alanların etkisi", -1.0, 2.0,
-                       aliases=("θ_a", "θa", "theta_a", "τ_a", "τa", "tau_a")),
-                Symbol("tc", r"\theta_c", "uyumluların etkisi", -1.0, 2.0,
-                       aliases=("θ_c", "θc", "theta_c", "τ_c", "τc", "tau_c")),
-                Symbol("tn", r"\theta_n", "hiç almayanların etkisi", -1.0, 2.0,
-                       aliases=("θ_n", "θn", "theta_n", "τ_n", "τn", "tau_n")),
+                Symbol("r", "SSE_R", "kısıtlı artık kareler toplamı", 70.0, 90.0, aliases=("SSE_R",)),
+                Symbol("u", "SSE_U", "kısıtsız artık kareler toplamı", 40.0, 60.0, aliases=("SSE_U",)),
+                Symbol("q", "q", "kısıt sayısı", 1.0, 3.0),
+                Symbol("n", "n", "gözlem sayısı", 80.0, 150.0),
+                Symbol("p", "p", "kısıtsız katsayı sayısı", 4.0, 12.0),
             ),
-            answer="pa*ta + pc*tc + pn*tn",
-            shown=r"ATE=p_a\theta_a+p_c\theta_c+p_n\theta_n",
+            answer="((r-u)/q)/(u/(n-p))",
+            shown=r"F_{WH}=\dfrac{(SSE_R-SSE_U)/q}{SSE_U/(n-p)}",
         ),
-        explanation=(
-            "ATE bütün tiplerin ağırlıklı ortalamasıdır; IV ise $\\theta_c$'yi (LATE) tanımlar. "
-            "Etkiler aynıysa eşitlik sağlanır. Heterojen etkiler de ağırlıklı ortalamada birbirini dengeleyebilir. "
-            "Sezgi Deney 3'te karşılaştırın (§4.12)."
-        ),
+        explanation="Kısıtlı model özgün OLS'dir. Kısıtsız model, aynı regresyona ilk aşama artıklarının eklenmesiyle elde edilir (§4.12.1).",
     ),
     Question(
         key="f05", concept="indirgenmis-bicim-hatasi", note=_note("4.3"),
@@ -393,6 +370,6 @@ KONU04_QUIZ = QuestionSet(
         "bölüme bağlıdır; yanlış cevaplarınız için tekrar edilecek bölümler en üstte listelenir. Bölüm sonu "
         "egzersizlerini tekrar etmez, onları tamamlar."
     ),
-    sections=("4.1", "4.2.1", "4.2.2", "4.2.3", "4.3", "4.4", "4.6", "4.7", "4.9", "4.10", "4.11", "4.12", "4.14",
-              "4.13", "4.17"),
+    sections=("4.1", "4.2.1", "4.2.2", "4.2.3", "4.3", "4.4", "4.6", "4.7", "4.10", "4.11",
+              "4.12", "4.12.1", "4.12.3", "4.13", "4.13.2", "4.13.4"),
 )

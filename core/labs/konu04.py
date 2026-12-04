@@ -1,6 +1,6 @@
 """Konu 4 uygulama laboratuvarı: Card verisiyle ilk aşamadan 2SLS'ye.
 
-Ders notları §4.17'nin (Adım 1–4 ve §4.17.5) birebir karşılığıdır. Veri: Hansen'in
+Ders notları §4.13'nin (Adım 1–4 ve §4.13.5) birebir karşılığıdır. Veri: Hansen'in
 Card1995 dosyası. Her ``Check`` notlarda basılı bir sayıdır. Kontroller ve deneyim
 tanımı notların analiz betiğiyle aynıdır: deneyim = yaş − eğitim − 6.
 """
@@ -27,7 +27,7 @@ from core.labs.spec import (
     StatTarget,
 )
 
-SECTION = "4.17"
+SECTION = "4.13"
 FRAME = "card"
 CONTROLS = (
     "exp76", "exp762_100", "black", "smsa76r", "reg76r", "smsa66r",
@@ -132,14 +132,15 @@ STEPS = (
         reproducibility=ReproClass.CONVENTION,
         takeaway=(
             "İlk aşama: koleje yakınlık, diğer kontroller sabitken yaklaşık 0,32 yıl daha fazla eğitimle ilişkili; "
-            "robust $F\\simeq14{,}14$. Bu, aracın eğitimle kayda değer ilişkisini gösterir, fakat \"$F>10$ ise araç "
-            "kesinlikle güçlüdür\" evrensel bir kural değildir. Dolaylı en küçük kareler oranı "
+            "HC1 Wald $t^2\\simeq14{,}14$ ilk aşamada sıfır ilişkiye karşı kanıt verir. §4.10.2'deki 10 kuralı "
+            "klasik ilk aşama $F$'si için kaba taramadır. $14{,}14$'ün 10'u aşması yeterli araç gücünü "
+            "tek başına göstermez. Dolaylı en küçük kareler oranı "
             "$\\hat\\lambda/\\hat\\pi=0{,}04207/0{,}31990\\approx0{,}1315$, 2SLS katsayısının kendisidir; tablodaki "
             "yuvarlanmış değerlerle $0{,}0421/0{,}3199\\approx0{,}1316$ çıkar, fark yalnız yuvarlamadandır. "
             "Diğer regresörler sabitken koşullu log ücret modelindeki geometrik ortalama dönüşümü "
             "OLS ile yaklaşık %7,8, 2SLS ile %14,1. Bu farkı yorumlamak için araç geçerliliği, ölçüm hatası, "
-            "etki heterojenliği ve örnekleme belirsizliği birlikte ele alınır. Eğitim yılı çok değerlidir. "
-            "İkili tedavi için kullanılan LATE formülü bu örneğe doğrudan uygulanmaz."
+            "etki heterojenliği ve örnekleme belirsizliği birlikte ele alınır. Eğitim getirileri kişiden kişiye "
+            "değişiyorsa yorum, yakınlığın hangi eğitim kararlarını değiştirdiğine bağlıdır."
         ),
         code_note=(
             "2SLS standart hatası üç dilde aynı ayarla hesaplanır: Python `debiased=True`, R "
@@ -153,15 +154,16 @@ STEPS = (
         title="Araç geçerliliğini p-değerinden türetmemek",
         note=NoteRef(SECTION, 3),
         explanation=(
-            "IV için iki ayrı soru vardır:\n\n"
+            "Araç için üç ayrı koşul vardır:\n\n"
             "1. **İlgililik (relevance):** `nearc4` eğitimle ilişkili mi? İlk aşama bunu inceler.\n"
-            "2. **Dışsallık/dışlama:** `nearc4` ücreti eğitim dışında başka bir kanal üzerinden etkiliyor mu ve "
-            "yapısal hata ile ortogonal mi?"
+            "2. **Dışsallık:** Ailelerin yer seçimi hem kolej yakınlığı hem ücretle ilişkili gözlenmeyen "
+            "özellikleri taşıyor olabilir mi?\n"
+            "3. **Dışlama:** Yakın bölgelerdeki iş olanakları, eğitimden ayrı bir ücret kanalı yaratıyor mu?"
         ),
         takeaway=(
-            "İlk soru veriden doğrudan araştırılabilir; ikinci soru büyük ölçüde ekonomik ve kurumsal argümana "
-            "dayanır. İlk aşamanın güçlü olması dışlama kısıtını kanıtlamaz. Tam tanımlı modelde tek araç için "
-            "aşırı tanımlama testi de yoktur."
+            "İlk aşama ilgililik hakkında bilgi verir. Dışsallık ve dışlama için ekonomik ve kurumsal gerekçe gerekir. "
+            "Tam tanımlı modelde aşırı tanımlama testi için ek moment yoktur. İçsellik testi araç geçerliliğini "
+            "korunan varsayım olarak alır ve eğitimin dışsallığını sınar."
         ),
     ),
     LabStep(
@@ -205,7 +207,7 @@ STEPS = (
     LabStep(
         number=5,
         title="Bir IV makalesindeki tabloyu nasıl okumalıyız?",
-        note=NoteRef("4.17.5", 0),
+        note=NoteRef("4.13.5", 0),
         explanation=(
             "Bir IV sonuç tablosunda şunları arayın:\n\n"
             "1. OLS karşılaştırması,\n"

@@ -1,8 +1,8 @@
 """Konu 4 Sezgi deneyleri: araçsal değişkenin gücü, geçerliliği ve yorumu.
 
 Deney 1  Wald oranı ve dışlama kısıtı                            (Notlar §4.4, §4.2.3)
-Deney 2  Zayıf araç: 2SLS'in örnekleme dağılımı (Monte Carlo)     (Notlar §4.9)
-Deney 3  Heterojen etkiler: IV kimin etkisini ölçer? (LATE)       (Notlar §4.12)
+Deney 2  Zayıf araç: 2SLS'in örnekleme dağılımı (Monte Carlo)     (Notlar §4.10)
+Deney 3  Heterojen etkiler: IV kimin etkisini ölçer? (LATE)       (isteğe bağlı ek deney)
 """
 
 from __future__ import annotations
@@ -257,7 +257,7 @@ WEAK = SimExperiment(
     topic_key=TOPIC, number=2,
     title="Zayıf araç: 2SLS'in örnekleme dağılımı",
     question="Araç geçerli ama X'i çok az hareket ettiriyorsa 2SLS tahminleri nasıl dağılır?",
-    note=NoteRef("4.9", 0),
+    note=NoteRef("4.10", 0),
     parameters=(
         SimParameter("pi", "İlk aşama katsayısı π", 0.02, 0.5, 0.06, 0.02, "π küçüldükçe araç zayıflar.", decimals=2),
         SimParameter("n", "Her örneklemdeki gözlem sayısı", 100, 2000, 500, 100,
@@ -362,9 +362,9 @@ def _late_takeaway(state: LabState, p: Parameters) -> str:
 
 LATE = SimExperiment(
     topic_key=TOPIC, number=3,
-    title="Heterojen etkiler: IV kimin etkisini ölçer?",
+    title="İsteğe bağlı: IV kimin etkisini ölçer?",
     question="Tedavi etkisi kişiden kişiye değişiyorsa ikili araçla elde edilen Wald oranı hangi ortalamayı verir?",
-    note=NoteRef("4.12", 0),
+    note=NoteRef("4.13.2", 0, ("İsteğe bağlı ek deney",)),
     parameters=(
         SimParameter("n", "Gözlem sayısı", 1000, 10000, 4000, 1000, "Örneklem büyüklüğü.", integer=True, decimals=0),
         SimParameter("p_c", "Uyumlu payı", 0.2, 0.8, 0.4, 0.1,

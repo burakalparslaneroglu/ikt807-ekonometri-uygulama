@@ -54,8 +54,8 @@ Q4 = {q.key: q for q in KONU04_QUIZ.questions}
     (Q4, "f01", ["l/p", "λ/π", "lambda/pi"], ["p/l", "l*p", "l - p"]),
     (Q4, "f02", ["b + k/p", "β + κ/π", "beta + kappa/pi"], ["b + k*p", "b + k", "(b + k)/p"]),
     (Q4, "f03", ["(p/s)^2", "p^2/s^2", "(π/SE)^2"], ["p/s", "(s/p)^2", "p^2/s"]),
-    (Q4, "f04", ["pa*ta + pc*tc + pn*tn", "p_a θ_a + p_c θ_c + p_n θ_n",
-                 "p_a τ_a + p_c τ_c + p_n τ_n"], ["tc", "pc*tc", "(ta + tc + tn)/3"]),
+    (Q4, "f04", ["((r-u)/q)/(u/(n-p))", "(SSE_R-SSE_U)*(n-p)/(q*SSE_U)"],
+     ["((r-u)/q)/(r/(n-p))", "(r-u)/u", "((r-u)/p)/(u/(n-p))"]),
     (Q4, "f05", ["b*v + e", "βv + e", "e + v*beta"], ["v + e", "b*(v + e)", "b*v"]),
 ])
 def test_equation_variants(questions, key, right, wrong) -> None:
@@ -72,7 +72,7 @@ def test_equation_variants(questions, key, right, wrong) -> None:
     (Q3, "b04", ["ortak destek", "Örtüşme", "overlap"], ["rastgele atama", "bağımsızlık"]),
     (Q3, "b05", ["1,574", "1.57", "1,6"], ["-1,574", "0,016", "15,7"]),
     (Q4, "b01", ["maliyetini", "Maliyeti"], ["getirisini", "süresini"]),
-    (Q4, "b02", ["uyumlu", "Compliers", "uyumlular"], ["her zaman alan", "defier"]),
+    (Q4, "b02", ["geometrik", "Geometrik", "geometric"], ["aritmetik", "logaritmik"]),
     (Q4, "b03", ["az", "daha az"], ["fazla", "eşit"]),
     (Q4, "b04", ["Ze", "Z e", "Z(Y − X'β)", "Z·e"], ["Xe", "e", "Z"]),
     (Q4, "b05", ["OLS", "ols", "OLS'nin"], ["sıfır", "IV"]),

@@ -1,6 +1,6 @@
 """Konu 4 genel uygulaması: ilk aşamadan 2SLS'ye.
 
-Notlardaki §4.17'nin beş adımı aynı numaralarla ve aynı işlemlerle, verisi değiştirilebilir biçimde yazılır (``build``):
+Notlardaki §4.13'nin beş adımı aynı numaralarla ve aynı işlemlerle, verisi değiştirilebilir biçimde yazılır (``build``):
 OLS, ilk aşama, indirgenmiş biçim ve 2SLS (HC1), ilk aşama F'si, dolaylı EKK oranı, kesin yüzde dönüşüm ve elle ikinci
 aşama. Alternatif örnek Angrist ve Krueger (1991) verisidir (Hansen'in arşivindeki ``AK1991.dta``): araç, yılın ilk
 çeyreğinde doğmuş olmak. "Kendi verini yükle" seçeneğinde aynı adımlar öğrencinin dosyasıyla kurulur. Notlardaki
@@ -63,7 +63,7 @@ from core.labs.spec import (
 )
 
 TOPIC = "konu04"
-SECTION = "4.17"
+SECTION = "4.13"
 SONUC, ICSEL, ARAC = "sonuc", "icsel", "arac"
 LOG = "log"
 LOG_Y, HAT = "log_sonuc", "icsel_hat"
@@ -186,7 +186,7 @@ def _steps(plan: Plan, texts: dict, exact: bool) -> tuple[LabStep, ...]:
             takeaway=texts[4][1],
             note_for=texts.get((4, "not")),
         ),
-        LabStep(number=5, title="Bir IV makalesindeki tabloyu nasıl okumalıyız?", note=NoteRef("4.17.5", 0),
+        LabStep(number=5, title="Bir IV makalesindeki tabloyu nasıl okumalıyız?", note=NoteRef("4.13.5", 0),
                 explanation=CHECKLIST, takeaway=texts[5][1], note_for=texts.get((5, "not"))),
     )
 
@@ -331,7 +331,7 @@ ALT_TEXTS = {
         "yaklaşık 70 katıdır. Card verisindeki gibi burada da \"IV daha büyük, o halde OLS aşağı yanlı\" sonucu otomatik "
         "değildir: araç varsayımları, ölçüm hatası, heterojen eğitim getirileri ve IV'nin hangi alt popülasyonun yerel "
         "etkisini tanımladığı birlikte düşünülmelidir. Dışsallık, dışlama ve monotonluk varsayımları altında 2SLS, "
-        "doğum çeyreğinin eğitimini değiştirdiği erkeklerde (uyumlular, §4.12) eğitim getirilerinin ağırlıklı "
+        "doğum çeyreğinin eğitimini değiştirdiği erkeklerde (uyumlular) eğitim getirilerinin ağırlıklı "
         "ortalamasıdır; ağırlıklar, aracın her eğitim eşiğini geçme olasılığına etkisiyle orantılıdır (Angrist ve "
         "Imbens, 1995; kontroller doymuş olmadığı için bu yorum yaklaşıktır). Bu veride ilk aşama katsayısının "
         "yaklaşık %54'ü 12 yıl ve altındaki eşiklerden, %46'sı lise sonrası eşiklerden gelir: zorunlu eğitim yasası "
