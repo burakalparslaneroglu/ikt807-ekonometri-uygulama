@@ -97,6 +97,13 @@ def render() -> None:
         )
     with st.expander("§5.10–5.12 · Çok kategorili, sıralı ve sayım sonuçları"):
         st.markdown(
+            "Her birey otomobil, otobüs veya tren gibi sırasız seçeneklerden birini seçer. "
+            "Kategori kodları seçenekler arasında mesafe göstermez. Model seçim olasılıklarını "
+            "birlikte belirler ve toplamları birdir. Örneğin otomobil olasılığı 0,50, otobüs "
+            "olasılığı 0,30 ise tren olasılığı 0,20'dir. Gizli fayda yorumunda birey, "
+            "gözlenen ve gözlenmeyen bileşenleri olan faydası en yüksek seçeneği seçer."
+        )
+        st.markdown(
             r"**Sırasız kategoriler.** $V_j=x'\beta_j$ alternatif indeksidir. Multinomial "
             r"Logit'te $P_j=e^{V_j}/\sum_m e^{V_m}$ ve $P_j/P_m=e^{V_j-V_m}$ (IIA). "
             r"Multinomial Probit normal fayda hataları kullanır. Genel model, baz alternatife "

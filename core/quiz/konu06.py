@@ -103,7 +103,7 @@ QUESTIONS = (
         answer=MultipleChoice((
             "Hiç tahmin edilemez",
             "Tahmini OLS ile birebir aynıdır",
-            "Yalnız normal dağılımın doğrusal olmayan biçiminden tanımlanır; $\\hat\\lambda$ ile $X$ yüksek ilişkili olur ve "
+            "Ters Mills oranı ayrı değişim sağlarsa tanımlama mümkündür. $\\hat\\lambda$ ile $X$ yakın doğrusal ilişki gösterirse "
             "sonuçlar kırılganlaşır",
             "Standart hataları küçülür",
         ), correct=2),
@@ -160,7 +160,7 @@ QUESTIONS = (
         answer=TrueFalse(False),
         explanation=(
             "$\\hat\\lambda$ birinci aşamadan gelir; sıradan standart hatalar bu belirsizliği içermez. Düzeltilmiş kovaryans "
-            "veya ortak maksimum olabilirlik gerekir (§6.11)."
+            "veya her tekrarda iki aşamayı da tahmin eden bootstrap kullanılabilir (§6.11)."
         ),
     ),
     Question(
@@ -168,7 +168,7 @@ QUESTIONS = (
         prompt="Endojen seçimden doğan yanlılık, örneklem büyüdükçe kaybolur.",
         answer=TrueFalse(False),
         explanation=(
-            "Sorun eksik gözlemlerin sayısı değil, neden eksik olduklarıdır. $\\mathbb E[e\\mid X,S=1]\\neq0$ olduğu sürece "
+            "Seçilmiş örneklemde $\\mathbb E[Xe\\mid S=1]$ sıfırdan farklıysa "
             "naif OLS yanlış hedefe yakınsar (§6.9)."
         ),
     ),

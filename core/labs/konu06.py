@@ -174,11 +174,12 @@ STEPS = (
         title="Tobit katsayısını OLS katsayısı gibi okumamak",
         note=NoteRef(SECTION, 3, ("Tablo 6.5",)),
         explanation=(
-            "Tobit'teki $\\beta_j$ gizli sonuç $Y^*$ denkleminin eğimidir. Aynı katsayı setinden üç farklı hedef "
+            "Tobit'teki $\\beta_j$ gizli sonuç $Y^*$ denkleminin eğimidir. Aynı katsayı setinden dört farklı hedef "
             "türetilir ($z=x'\\beta/\\sigma$):\n\n"
             "1. gizli sonuç: $m^*(x)=x'\\beta$,\n"
             "2. sansürlenmeme olasılığı: $P(Y>0\\mid x)=\\Phi(z)$,\n"
-            "3. gözlenen ortalama: $m(x)=\\Phi(z)\\,x'\\beta+\\sigma\\phi(z)$; pozitif gözlemlerde ise "
+            "3. gözlenen ortalama: $m(x)=\\Phi(z)\\,x'\\beta+\\sigma\\phi(z)$,\n"
+            "4. pozitiflerde ortalama: "
             "$m^{\\#}(x)=x'\\beta+\\sigma\\phi(z)/\\Phi(z)$.\n\n"
             "Aşağıda bu hedefler Tablo 6.4'teki profillerde hesaplanıyor. Son olarak model bir kontrolden geçiyor: "
             "Tobit'in ima ettiği $P(Y>0)$ ve $\\mathbb E[Y]$ örneklem ortalamaları verideki karşılıklarıyla "
@@ -227,8 +228,8 @@ STEPS = (
         note=NoteRef("6.16.5", 0, ("§6.16.6",)),
         explanation=(
             "Hansen aynı örnekte sansürlü LAD (CLAD) tahminini de raporlar ve güçlü çarpıklık ile sansürleme nedeniyle "
-            "CLAD'ı dayanıklı bir alternatif olarak tartışır. Amaç sayısal ayrıntı değil, model varsayımları "
-            "değiştiğinde estimand'ın ve tahmin edicinin de değişebileceğini görmektir.\n\n"
+            "CLAD'ı dayanıklı bir alternatif olarak tartışır. Bu laboratuvar OLS, Tobit ve LAD eğrilerini üretir. "
+            "LAD gözlenen transferin medyanını, CLAD gizli transferin medyanını hedefler.\n\n"
             "**Protokol:**\n\n"
             "1. Sıfır veya sınır değerinin veri üretim mekanizmasını açıklayın.\n"
             "2. Sansürleme ile truncation ve örneklem seçimini birbirinden ayırın.\n"

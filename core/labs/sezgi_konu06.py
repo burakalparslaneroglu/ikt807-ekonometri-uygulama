@@ -234,7 +234,7 @@ SELECTION = SimExperiment(
     dgp_note=(
         "Varsayılan ayarlar (n = 10.000, ρ = 0,6, γ_Z = 0,6, tohum 807) notlardaki Tablo 6.3'ün benzetimidir. Birinci "
         "aşama tam örneklemde Probit, ikinci aşama yalnız S = 1 gözlemlerinde X ve λ̂ ile OLS'dir. λ̂'nın katsayısı "
-        "σ₂₁ = Cov(e, u) = ρ'yu tahmin eder (Var(u) = 1)."
+        "σ₂₁ = Cov(e, u) = ρσₑ'yi tahmin eder. Bu deneyde σₑ = 1 olduğu için σ₂₁ = ρ. "
     ),
     look_at=(
         "**Grafik** — gerçek sonuç denklemi (kesikli), seçilmiş örneklemde naif OLS doğrusu ve Heckman düzeltmesinin "
